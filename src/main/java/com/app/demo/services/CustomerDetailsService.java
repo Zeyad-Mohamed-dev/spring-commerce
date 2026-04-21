@@ -43,6 +43,9 @@ public class CustomerDetailsService implements UserDetailsService {
 
     public UserDto registerUser(RegisterUserDto userDto) {
         User user = mapRegisterUserDtoToUser(userDto);
+        if (findUserByEmailOrNull(user.getEmail()) != null) {
+            throw new IllegalArgumentException("Email already in use");
+        }
         User savedUser = userRepoistory.save(user);
         return mapUserToDto(savedUser);
     }

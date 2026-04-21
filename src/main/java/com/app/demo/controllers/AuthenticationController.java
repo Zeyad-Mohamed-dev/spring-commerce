@@ -19,7 +19,6 @@ import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
 
 
@@ -36,10 +35,13 @@ public class AuthenticationController {
     }
     
     @PostMapping("/register")
-    public ResponseEntity<UserDto> register(@RequestBody @Valid RegisterUserDto registerUserDto) {
-        //TODO: process POST request
-        UserDto userDto = userService.registerUser(registerUserDto);
-        return ResponseEntity.ok(userDto);
+    public ResponseEntity<?> register(@RequestBody @Valid RegisterUserDto registerUserDto) {
+        try {
+            UserDto userDto = userService.registerUser(registerUserDto);
+            return ResponseEntity.ok(userDto);
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(400).body(e.getMessage());
+        }
     }
 
     @PostMapping("/login")
